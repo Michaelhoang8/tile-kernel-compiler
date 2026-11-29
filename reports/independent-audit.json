@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "run_id": "20261129T061621Z",
+  "artifacts": 22,
+  "differential_cases": 416,
+  "benchmark_rows": 32,
+  "timing_samples": 864,
+  "outcomes": {
+    "tile4": {
+      "faster": 1,
+      "slower": 5,
+      "within 10% band": 2,
+      "baseline": 0
+    },
+    "scalar": {
+      "faster": 0,
+      "slower": 0,
+      "within 10% band": 0,
+      "baseline": 8
+    },
+    "tile16": {
+      "faster": 4,
+      "slower": 3,
+      "within 10% band": 1,
+      "baseline": 0
+    },
+    "tile8": {
+      "faster": 4,
+      "slower": 2,
+      "within 10% band": 2,
+      "baseline": 0
+    }
+  },
+  "scope": "Independent stdlib recalculation of medians, p90s, ratios, outcomes and hashes; numerical correctness is exercised by the separate native differential suite."
+}

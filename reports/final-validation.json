@@ -1,0 +1,130 @@
+{
+  "verified_at_utc": "2026-11-29T06:30:47.305950+00:00",
+  "passed": true,
+  "accepted_run": "20261129T061621Z",
+  "results_sha256": "c119eec6f409522114d54a2d87d1469968d32b9ab1a5d9850fdd0fe621499b59",
+  "audit": {
+    "passed": true,
+    "run_id": "20261129T061621Z",
+    "artifacts": 22,
+    "differential_cases": 416,
+    "benchmark_rows": 32,
+    "timing_samples": 864,
+    "outcomes": {
+      "tile16": {
+        "faster": 4,
+        "slower": 3,
+        "within 10% band": 1,
+        "baseline": 0
+      },
+      "tile4": {
+        "faster": 1,
+        "slower": 5,
+        "within 10% band": 2,
+        "baseline": 0
+      },
+      "scalar": {
+        "faster": 0,
+        "slower": 0,
+        "within 10% band": 0,
+        "baseline": 8
+      },
+      "tile8": {
+        "faster": 4,
+        "slower": 2,
+        "within 10% band": 2,
+        "baseline": 0
+      }
+    },
+    "scope": "Independent stdlib recalculation of medians, p90s, ratios, outcomes and hashes; numerical correctness is exercised by the separate native differential suite."
+  },
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0,
+      "output": "17 files already formatted\n"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "test_actual_evidence_reconciles (test_evidence.EvidenceTests.test_actual_evidence_reconciles) ... ok\ntest_artifact_corruption_fails_closed (test_evidence.EvidenceTests.test_artifact_corruption_fails_closed) ... ok\ntest_extra_path_rejected_even_with_recomputed_hash (test_evidence.EvidenceTests.test_extra_path_rejected_even_with_recomputed_hash) ... ok\ntest_incomplete_inventory_rejected_even_with_recomputed_hash (test_evidence.EvidenceTests.test_incomplete_inventory_rejected_even_with_recomputed_hash) ... ok\ntest_inventory_corruption_fails_closed (test_evidence.EvidenceTests.test_inventory_corruption_fails_closed) ... ok\ntest_modified_ratio_detected_independently (test_evidence.EvidenceTests.test_modified_ratio_detected_independently) ... ok\ntest_pointer_path_escape_rejected (test_evidence.EvidenceTests.test_pointer_path_escape_rejected) ... ok\ntest_execution_endpoint_does_not_exist (test_evidence.HttpTests.test_execution_endpoint_does_not_exist) ... ok\ntest_paths_are_whitelisted (test_evidence.HttpTests.test_paths_are_whitelisted) ... ok\ntest_report_and_security_headers (test_evidence.HttpTests.test_report_and_security_headers) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.825s\n\nOK\n"
+    }
+  ],
+  "browser_checks": 27,
+  "media": {
+    "docs/screenshots/ir-and-assembly.png": {
+      "bytes": 229356,
+      "sha256": "af17b1a5fd2d586259951795de37183d7513da3465dac35c0ca10803f617e34e"
+    },
+    "docs/screenshots/legality-diagnostic.png": {
+      "bytes": 145087,
+      "sha256": "64456bd12951e90afcf964385c9674debddab5ba3ad717a301144555c6114896"
+    },
+    "docs/screenshots/mobile-execution.png": {
+      "bytes": 72147,
+      "sha256": "d5b023024064815978f0d5dae008c89c69aa8142b49698316504beca26c27f0b"
+    },
+    "docs/screenshots/mobile-lowering.png": {
+      "bytes": 86836,
+      "sha256": "c8aa2a6ee80d4c083c64955e0f7b14ece925613fc0a7e5f4d5850e0fc5c884e1"
+    },
+    "docs/screenshots/native-timing-review.png": {
+      "bytes": 79983,
+      "sha256": "f3c5aa5058c5048368acb4938e1481354195d96eb6ab695ac48580e89a1d5e35"
+    },
+    "docs/screenshots/source-and-lowering.png": {
+      "bytes": 207802,
+      "sha256": "86b73fe84d21f9bc0732b5211468761f512a7de6c7fb4fcd778674f1501dc60d"
+    },
+    "docs/screenshots/tail-fault-reduction.png": {
+      "bytes": 145240,
+      "sha256": "e5734e434fe4acc96493a384600ff2337e264c9a8060c013c5f4d2673a4fc4ae"
+    },
+    "docs/recordings/compiler-review-walkthrough.mp4": {
+      "bytes": 1554695,
+      "sha256": "866acbe551b06b39e82060fbca918848204f3aba8967edb1fbb1b186bbf2ff41"
+    }
+  },
+  "recording_probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1500,
+        "height": 1080,
+        "pix_fmt": "yuv420p"
+      }
+    ],
+    "format": {
+      "duration": "11.040000",
+      "size": "1554695"
+    }
+  },
+  "hosted_ci_status": "Not inferred from this local record; inspect the actual GitHub Actions run after publication."
+}

@@ -1,0 +1,9 @@
+{
+  "source_url": "https://github.com/llvm/llvm-project/blob/llvmorg-19.1.1/mlir/test/Integration/Dialect/Linalg/CPU/test-tensor-matmul.mlir",
+  "tag": "llvmorg-19.1.1",
+  "git_blob_sha1": "698191577efe319cb900f33bc795daacfc754330",
+  "sha256": "c775718400aa3c21438cf138c1d085970eb4880271f209329ecfd9c31e5028dd",
+  "bytes": 2498,
+  "licence": "Apache-2.0 WITH LLVM-exception",
+  "use": "Unmodified upstream integration test retained for provenance; its 2x3 by 3x4 matrix values and nonzero initial accumulator are used as an attributed native test case. The project does not claim to execute the upstream transform schedule unchanged."
+}

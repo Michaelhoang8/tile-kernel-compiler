@@ -1,0 +1,14 @@
+// CHECK-LABEL: func.func @matmul
+// CHECK: cf.assert
+// CHECK: scf.for
+// CHECK: scf.for
+// CHECK: memref.load
+// CHECK: scf.for
+// CHECK-SAME: iter_args
+// CHECK: memref.load
+// CHECK: arith.mulf
+// CHECK: arith.addf
+// CHECK: scf.yield
+// CHECK: memref.store
+// CHECK-NOT: vector.
+// CHECK-NOT: linalg.matmul

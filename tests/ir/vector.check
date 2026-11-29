@@ -1,0 +1,16 @@
+// CHECK-LABEL: func.func @matmul
+// CHECK: cf.assert
+// CHECK: scf.for
+// CHECK: arith.minui
+// CHECK: vector.create_mask
+// CHECK: vector.maskedload
+// CHECK: scf.for
+// CHECK: iter_args
+// CHECK: vector.broadcast
+// CHECK: vector.maskedload
+// CHECK: arith.mulf
+// CHECK: arith.addf
+// CHECK: vector.maskedstore
+// CHECK-NOT: linalg.matmul
+// CHECK-NOT: vector.reduction
+// CHECK-NOT: vector.fma
