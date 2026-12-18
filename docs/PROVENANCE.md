@@ -25,5 +25,3 @@ The local execution image was built and used, rather than substituting generated
 Python development dependencies are pinned in `requirements-dev.txt`. Native correctness uses the NumPy version distributed inside the recorded container. The reference suite and benchmark run with a two-CPU quota and 4 GiB memory limit, without a network. A quota is not CPU affinity or exclusive host access; other local work may affect timings.
 
 ## Job reference
-
-The coordinating agent verified Intel's official Workday JSON at 05:49 UTC on 29 November 2026. [The job-source record](job-source.json) includes the response hash, exact official URLs, requisition, location, role classification and a factual summary. It explicitly states that a raw response archive was not retained. This repository demonstrates related skills; it does not imply employer affiliation, interview endorsement or eligibility.

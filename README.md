@@ -4,8 +4,6 @@ A C++ MLIR pass lowers a bounded `linalg.matmul` kernel to tiled loops and maske
 
 ![Actual tiled MLIR and generated assembly](docs/screenshots/ir-and-assembly.png)
 
-This project follows the compiler lowering, vectorization, regression and performance-debugging responsibilities in Intel's **Compiler Engineer for AI Tile-based DSL** posting in Toronto. The official posting was verified on 29 November 2026; [job evidence and scope](docs/job-source.json) distinguish this independent CPU project from Intel product work.
-
 ## What is implemented
 
 - A real C++ MLIR pass, built against **LLVM/MLIR 19.1.1**, with legality checks for rank, element type, memory space, layout, canonical indexing/body, alias assumptions and tile options.
@@ -57,6 +55,5 @@ This is a narrow CPU matmul-lowering project: no parser for a new language, GPU 
 - [Architecture and pass decisions](docs/ARCHITECTURE.md)
 - [Numerical and memory contract](docs/NUMERICAL_CONTRACT.md)
 - [Validation and measurement methodology](docs/VALIDATION.md)
-- [Interview walkthrough](docs/INTERVIEW.md)
 
 Original project code is MIT licensed. LLVM-derived materials retain their separate licence.
