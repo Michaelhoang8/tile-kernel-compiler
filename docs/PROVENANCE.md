@@ -23,5 +23,3 @@ LLVM/MLIR/clang/lld packages are pinned to `1:19.1.1-1ubuntu1~24.04.2`. The acce
 The local execution image was built and used, rather than substituting generated IR text for a compiler. The resulting `tile-opt` binary hash, input/C++ source hashes, each command and every generated artifact hash are retained in the report. Native shared libraries, full build trees and Docker images are ignored and re-created locally. The interface uses only retained text artifacts and results.
 
 Python development dependencies are pinned in `requirements-dev.txt`. Native correctness uses the NumPy version distributed inside the recorded container. The reference suite and benchmark run with a two-CPU quota and 4 GiB memory limit, without a network. A quota is not CPU affinity or exclusive host access; other local work may affect timings.
-
-## Job reference
