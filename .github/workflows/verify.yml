@@ -33,6 +33,8 @@ jobs:
         run: python run.py dependencies
       - name: Execute compiler and native differential suite offline
         run: python run.py verify
+      - name: Take back the folder the container wrote as root
+        run: sudo chown -R "$USER" runtime
       - name: Exercise desktop and mobile review
         run: python scripts/browser_check.py
       - name: Retain verification evidence
