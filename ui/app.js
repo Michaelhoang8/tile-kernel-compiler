@@ -6,6 +6,17 @@ const state = {
   diagnostic: 0,
   request: 0,
 };
+const SAID = {
+  faster: "Tiles are faster",
+  slower: "Tiles are slower",
+  "within 10% band": "About the same",
+  baseline: "This is the simple one",
+};
+// The compiler names its settings in its own words.
+const named = (c) =>
+  c.id === "scalar"
+    ? "No tiles"
+    : `Tiles of ${c.label.replace(" / ", ", ").replace(" lanes", " numbers at once")}`;
 const make = (tag, value, className) => {
   const node = document.createElement(tag);
   node.textContent = value;
@@ -22,7 +33,7 @@ const escape = (value) =>
 const get = async (path, json = false) => {
   const response = await fetch(path);
   if (!response.ok)
-    throw new Error(`Evidence unavailable (${response.status})`);
+    throw new Error(`That didn’t load (${response.status})`);
   return json ? response.json() : response.text();
 };
 const fail = (error) => {
@@ -93,15 +104,15 @@ async function renderArtifacts() {
   renderCode("right-code", rightText);
   const record = state.report.compilations[configuration];
   $("left-meta").textContent =
-    `${format(record.artifacts[left].bytes / 1024)} KiB`;
+    `${format(record.artifacts[left].bytes / 1024)} KB`;
   $("right-meta").textContent =
-    `${format(record.artifacts[right].bytes / 1024)} KiB`;
+    `${format(record.artifacts[right].bytes / 1024)} KB`;
   $("artifact-hash").textContent =
     `${configuration} / ${right}\nSHA-256 ${record.artifacts[right].sha256}\n\nCompiler binary SHA-256\n${record.compiler_sha256}\n\nActual command\n${record.commands[right === "kernel.s" ? 3 : right === "kernel.ll" ? 2 : right === "tiled.mlir" ? 0 : 1].join(" ")}`;
   $("configuration-note").textContent =
     configuration === "scalar"
-      ? "Untiled i / j / k loops"
-      : "Precompiled variant · masked vector lanes";
+      ? "One square at a time, no tiles"
+      : "Several numbers at once";
 }
 
 function selectedCases() {
@@ -141,7 +152,7 @@ function renderBenchmarks() {
         bar,
         make("span", format(row.warm_median_ns / 1000), "median"),
       );
-      button.title = row.descriptive_outcome;
+      button.title = SAID[row.descriptive_outcome] || row.descriptive_outcome;
       button.addEventListener("click", () => {
         state.case = index;
         renderBenchmarks();
@@ -157,7 +168,8 @@ function renderTrials() {
   const row = selectedCases()[state.case],
     base = scalarCases()[state.case];
   $("trial-title").textContent = row.shape.join(" × ");
-  $("ratio-value").textContent = row.descriptive_outcome;
+  $("ratio-value").textContent =
+    SAID[row.descriptive_outcome] || row.descriptive_outcome;
   const host = $("trial-chart"),
     width = Math.max(300, host.clientWidth),
     height = host.clientHeight || 270;
@@ -187,7 +199,7 @@ function renderTrials() {
         x2: right,
         y1: y(value),
         y2: y(value),
-        stroke: "#33434d",
+        stroke: "#dbe7ff",
       }),
       element(
         "text",
@@ -197,15 +209,15 @@ function renderTrials() {
     );
   }
   [
-    [base.warm_samples_ns, "#e7b97b"],
-    [row.warm_samples_ns, "#87d6bc"],
+    [base.warm_samples_ns, "#e85c1a"],
+    [row.warm_samples_ns, "#1746b0"],
   ].forEach(([samples, color]) =>
     samples.forEach((value, index) =>
       svg.append(
         element("circle", {
           cx: x(index),
           cy: y(value),
-          r: 3.3,
+          r: 4.4,
           fill: color,
           opacity: 0.9,
         }),
@@ -228,15 +240,15 @@ function renderTrials() {
     .join(" – ");
   $("trial-stats").replaceChildren(
     ...[
-      [format(row.warm_median_ns / 1000) + " µs", "Warm median"],
+      [format(row.warm_median_ns / 1000) + " µs", "Usual time"],
       [
         format(row.pressure_median_ns / 1000) + " µs",
-        "64 MiB cache-pressure median",
+        "Usual time after filling the workbench with junk",
       ],
-      [interval + "×", "Paired ratio interval, descriptive"],
+      [interval + "×", "Likely range for how many times as fast"],
       [
         format(row.first_invocation_ns / 1000) + " µs",
-        "First invocation for this allocation",
+        "The very first go",
       ],
     ].map(([value, label]) => {
       const node = make("div", "");
@@ -251,10 +263,10 @@ function renderDiagnostic(index) {
   const row = state.report.diagnostics[index];
   $("diagnostic-title").textContent = row.name;
   $("diagnostic-status").textContent =
-    `Exit ${row.return_code} · no output artifact`;
+    `Refused, and wrote nothing`;
   $("diagnostic-output").textContent = row.stderr;
   $("diagnostic-source").textContent =
-    row.source || "Invalid command-line tile option: " + row.name;
+    row.source || "A tile size it can’t use: " + row.name;
   document
     .querySelectorAll(".diagnostic-button")
     .forEach((node, i) => node.classList.toggle("active", i === index));
@@ -264,22 +276,22 @@ function renderReport() {
   const report = state.report;
   $("configuration").replaceChildren(
     ...report.configurations.map((c) => {
-      const option = make("option", c.label);
+      const option = make("option", named(c));
       option.value = c.id;
       return option;
     }),
   );
   $("configuration").value = state.configuration;
   $("verified").textContent =
-    `${report.differential.length} differential checks passed`;
+    `${report.differential.length} answers checked, all the same`;
   $("run-date").textContent =
-    `Retained run ${report.completed_at_utc.slice(0, 10)}`;
+    `Built and timed on ${report.completed_at_utc.slice(0, 10)}`;
   $("execution-checks").replaceChildren(
     ...[
-      [report.differential.length, "differential cases"],
-      [report.guard_pages.length, "protected-page checks"],
-      [report.abi_checks.length, "ABI rejection checks"],
-      [report.filecheck_passes, "FileCheck configurations"],
+      [report.differential.length, "answers match the simple version exactly"],
+      [report.guard_pages.length, "runs beside a wall of memory it mustn’t touch"],
+      [report.abi_checks.length, "bad inputs turned away"],
+      [report.filecheck_passes, "checks on the code it writes"],
     ].map(([value, label]) => {
       const node = make("div", "");
       node.append(make("strong", String(value)), make("span", label));
@@ -309,7 +321,7 @@ function renderReport() {
       );
       node.append(
         make("span", step.shape.join(" × ")),
-        make("b", step.segmentation_fault ? "SIGSEGV retained" : "No crash"),
+        make("b", step.segmentation_fault ? "Still crashes" : "No crash"),
       );
       return node;
     }),

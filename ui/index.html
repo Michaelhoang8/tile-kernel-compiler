@@ -3,21 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Tile · Compiler review</title>
+    <title>What the compiler wrote</title>
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <header>
-      <div class="brand">tile<span>compiler review</span></div>
-      <nav aria-label="Evidence views">
-        <button class="active" data-view="lowering">Lowering</button
-        ><button data-view="execution">Execution</button
-        ><button data-view="failures">Failures</button>
+      <div class="brand">What the compiler wrote</div>
+      <nav aria-label="Pages">
+        <button class="active" data-view="lowering">The code</button
+        ><button data-view="execution">How fast</button
+        ><button data-view="failures">What it refuses</button><a href="/wall/">Why tiles?</a>
       </nav>
       <span class="toolchain">LLVM / MLIR 19.1.1</span>
     </header>
     <div class="toolbar">
-      <label>Configuration<select id="configuration"></select></label
+      <label>Tile size<select id="configuration"></select></label
       ><span id="configuration-note"></span
       ><span id="verified" class="verified"></span>
     </div>
@@ -26,10 +26,10 @@
         <section class="editor">
           <div class="editor-heading">
             <label
-              >Input / intermediate<select id="left-stage">
-                <option value="source.mlir">Source MLIR</option>
-                <option value="tiled.mlir">Tiled SCF + vector</option>
-                <option value="llvm.mlir">LLVM dialect</option>
+              >Before<select id="left-stage">
+                <option value="source.mlir">What you write</option>
+                <option value="tiled.mlir">Cut into tiles</option>
+                <option value="llvm.mlir">Getting closer to the chip</option>
               </select></label
             ><span id="left-meta"></span>
           </div>
@@ -37,16 +37,16 @@
             class="code"
             id="left-code"
             tabindex="0"
-            aria-label="Input compiler representation"
+            aria-label="The code before"
           ></div>
         </section>
         <section class="editor">
           <div class="editor-heading">
             <label
-              >Lowered representation<select id="right-stage">
-                <option value="tiled.mlir">Tiled SCF + vector</option>
-                <option value="kernel.ll">LLVM IR</option>
-                <option value="kernel.s">Native assembly</option>
+              >After<select id="right-stage">
+                <option value="tiled.mlir">Cut into tiles</option>
+                <option value="kernel.ll">Almost machine code</option>
+                <option value="kernel.s">Machine code</option>
               </select></label
             ><span id="right-meta"></span>
           </div>
@@ -54,30 +54,28 @@
             class="code"
             id="right-code"
             tabindex="0"
-            aria-label="Lowered compiler representation"
+            aria-label="The code after"
           ></div>
         </section>
       </div>
       <div class="contract-strip">
-        <span><b>C := C + A × B</b> · float32</span
-        ><span>Ascending K order</span><span>No fast-math / FMA</span
-        ><span>Masked tails</span
-        ><button id="contract-open">Numerical contract</button>
+        <span><b>Answer = answer + left × right</b></span
+        ><span>Always adds in the same order</span><span>Never rounds differently</span
+        ><span>Never reads past the edge</span
+        ><button id="contract-open">The rules it keeps</button>
       </div>
       <details id="contract">
-        <summary>Contract and artifact provenance</summary>
+        <summary>The rules it keeps, and how this was built</summary>
         <div class="contract-body">
           <p>
-            Each output accumulates separately rounded float32 products in
-            ascending K order. Non-NaN results, including signed zeros and
-            infinities, must match exactly. NaN payloads and exception flags are
-            outside the contract.
+            Speeding up sums usually changes the last digit, because the rounding
+            happens in a different order. This compiler isn’t allowed to. The fast
+            version has to give exactly the same bits as the simple one, down to
+            minus zero and infinity.
           </p>
           <p>
-            The checked native ABI requires disjoint matrices, valid capacities
-            and row strides, and round-to-nearest with gradual underflow. These
-            are executed CPU kernels, not an Intel product or GPU
-            implementation.
+            Before running, it checks that the walls don’t overlap and are as big as
+            you said. It runs on an ordinary processor, not a graphics card.
           </p>
           <pre id="artifact-hash"></pre>
         </div>
@@ -85,19 +83,19 @@
     </main>
     <main id="execution" class="view">
       <div class="execution-heading">
-        <h1>Measured native execution</h1>
-        <p>Fixed shapes · 21 warm repeats · checked ABI included</p>
+        <h1>Is it faster?</h1>
+        <p>Eight sizes, 21 laps each</p>
       </div>
       <div class="execution-layout">
         <section>
           <div class="table-heading">
-            <span>M × N × K</span><span>Scalar / selected</span
-            ><span>Median µs</span>
+            <span>Size</span><span>Times as fast as the simple version</span
+            ><span>Usual time, µs</span>
           </div>
           <div id="benchmark-cases"></div>
           <p class="note">
-            Ratios above 1 favour the selected kernel. Results within 10% are
-            labelled as a descriptive band, not statistical equivalence.
+            Above 1 means the tiles won. Orange means they lost: on tiny walls, cutting
+            tiles takes longer than just doing it.
           </p>
         </section>
         <section class="distribution">
@@ -109,33 +107,32 @@
             id="trial-chart"
             class="chart"
             role="img"
-            aria-label="Repeated native timings"
+            aria-label="Every lap as a dot"
           ></div>
           <div class="plot-key">
-            <span class="scalar-key">Scalar</span
-            ><span class="variant-key">Selected</span>
+            <span class="scalar-key">Simple</span
+            ><span class="variant-key">Tiles</span>
           </div>
           <div id="trial-stats"></div>
           <details>
-            <summary>Timing scope</summary>
+            <summary>Exactly what was timed</summary>
             <div id="timing-scope"></div>
           </details>
         </section>
       </div>
       <section class="verification-summary">
-        <h2>Numerical and memory checks</h2>
+        <h2>Is it right?</h2>
         <div id="execution-checks"></div>
         <p class="note">
-          One attributed LLVM integration example plus seeded and adversarial
-          test fixtures. Generated workloads are not production traces.
+          One example comes from LLVM’s own tests. The rest were made up to be awkward.
         </p>
       </section>
     </main>
     <main id="failures" class="view">
       <div class="failure-layout">
         <aside>
-          <h1>Rejected inputs</h1>
-          <p class="note">Actual diagnostics from the compiler and verifier.</p>
+          <h1>What it refuses</h1>
+          <p class="note">Code it can’t safely speed up, and what it says.</p>
           <div id="diagnostic-list"></div>
         </aside>
         <section>
@@ -145,33 +142,33 @@
           </div>
           <pre id="diagnostic-output" class="diagnostic"></pre>
           <details>
-            <summary>Fixture source</summary>
+            <summary>The code it was given</summary>
             <pre id="diagnostic-source"></pre>
           </details>
         </section>
       </div>
       <section class="fault-review">
         <div>
-          <p class="eyebrow">Controlled fault injection</p>
-          <h2>Reducing an unmasked tail</h2>
+          <p class="eyebrow">We broke it on purpose</p>
+          <h2>Finding the smallest crash</h2>
           <p id="fault-witness"></p>
           <p class="note">
-            Two generated LLVM load masks were deliberately forced on. The
-            shipped compiler is unchanged and passes the protected-page tests.
-            This is not an upstream bug claim.
+            We made it read past the edge of the wall, in a copy. Then a program kept
+            shrinking the wall until it found the smallest one that still crashes.
+            The real compiler doesn’t do this.
           </p>
         </div>
         <div id="reduction-trace"></div>
       </section>
     </main>
     <footer>
-      <span>Local CPU compilation · no cloud or GPU</span
+      <span>Compiled on one computer</span
       ><span id="run-date"></span
       ><a
         href="https://github.com/llvm/llvm-project/blob/llvmorg-19.1.1/mlir/test/Integration/Dialect/Linalg/CPU/test-tensor-matmul.mlir"
         target="_blank"
         rel="noreferrer"
-        >Attributed LLVM example</a
+        >The example from LLVM</a
       >
     </footer>
     <div id="error" role="alert" hidden></div>

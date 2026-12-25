@@ -1,13 +1,24 @@
+@font-face {
+  font-family: "Rozha";
+  src: url("/wall/page/Rozha.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Albert";
+  src: url("/wall/page/Albert.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 :root {
-  font-family: Inter, "Segoe UI", sans-serif;
-  background: #11191f;
-  color: #e1e8ed;
-  font-size: 16px;
-  --muted: #9aadb9;
-  --edge: #33434d;
-  --accent: #87d6bc;
-  --amber: #e7b97b;
-  --red: #e99a94;
+  font-family: Albert, sans-serif;
+  background: #ffffff;
+  color: #0c2461;
+  font-size: 18.5px;
+  --muted: #41578c;
+  --edge: #eef3ff;
+  --accent: #1746b0;
+  --amber: #c23a0b;
+  --red: #c23a0b;
 }
 * {
   box-sizing: border-box;
@@ -43,14 +54,12 @@ header {
   font-family: Consolas, monospace;
   font-size: 28px;
   font-weight: 700;
-  letter-spacing: -1.5px;
+  letter-spacing: 0;
   color: var(--accent);
 }
 .brand span {
   font:
-    14px Inter,
-    "Segoe UI",
-    sans-serif;
+    16.8px Albert, sans-serif;
   color: var(--muted);
   letter-spacing: 0;
   margin-left: 15px;
@@ -65,15 +74,15 @@ nav button {
   border-bottom: 2px solid transparent;
   background: none;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16.8px;
   padding: 2px 0 0;
 }
 nav button.active {
   border-color: var(--accent);
-  color: #fff;
+  color: #0c2461;
 }
 .toolchain {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   margin-left: auto;
 }
@@ -86,7 +95,7 @@ nav button.active {
   min-height: 79px;
 }
 .toolbar label {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   display: flex;
   align-items: center;
@@ -94,23 +103,23 @@ nav button.active {
 }
 select {
   appearance: none;
-  background: #1c2932
+  background: #eef3ff
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23afc4ce' stroke-width='1.5'/%3E%3C/svg%3E")
     no-repeat right 12px center;
-  color: #e1e8ed;
-  border: 1px solid #465d6a;
+  color: #0c2461;
+  border: 1px solid #a9c0f0;
   border-radius: 4px;
   padding: 9px 38px 9px 12px;
-  font-size: 14px;
+  font-size: 16.8px;
   min-width: 220px;
 }
 #configuration-note {
-  font-size: 13px;
+  font-size: 15.6px;
   color: var(--muted);
 }
 .verified {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--accent);
 }
 .view {
@@ -131,7 +140,7 @@ select {
 }
 .editor-heading {
   height: 74px;
-  background: #18242c;
+  background: #ffffff;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -139,7 +148,7 @@ select {
   border-bottom: 1px solid var(--edge);
 }
 .editor-heading label {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   display: flex;
   align-items: center;
@@ -147,13 +156,13 @@ select {
 }
 .editor-heading select {
   border: 0;
-  background-color: #18242c;
+  background-color: #ffffff;
   min-width: 175px;
-  font-size: 14px;
+  font-size: 16.8px;
   padding-left: 4px;
 }
 .editor-heading > span {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
 }
 .code {
@@ -161,9 +170,9 @@ select {
   min-height: 470px;
   overflow: auto;
   padding: 23px 0;
-  background: #101920;
+  background: #ffffff;
   font-family: "Cascadia Code", Consolas, monospace;
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.8;
   tab-size: 2;
   white-space: pre;
@@ -181,17 +190,17 @@ select {
   width: 55px;
   padding-right: 20px;
   text-align: right;
-  color: #718995;
+  color: #1746b0;
   user-select: none;
 }
 .code-line.comment {
-  color: #91a2ae;
+  color: #41578c;
 }
 .token-op {
-  color: #87d6bc;
+  color: #1746b0;
 }
 .token-type {
-  color: #e7b97b;
+  color: #c23a0b;
 }
 .contract-strip {
   min-height: 64px;
@@ -200,19 +209,19 @@ select {
   gap: 34px;
   border-top: 1px solid var(--edge);
   padding: 15px 30px;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
 }
 .contract-strip b {
   font-weight: 500;
-  color: #dbe7ee;
+  color: #0c2461;
 }
 .contract-strip button {
   margin-left: auto;
   background: none;
   border: 0;
   color: var(--accent);
-  font-size: 13px;
+  font-size: 15.6px;
 }
 #contract {
   border-top: 1px solid var(--edge);
@@ -220,7 +229,7 @@ select {
 }
 summary {
   cursor: pointer;
-  font-size: 14px;
+  font-size: 16.8px;
   color: var(--accent);
   padding: 18px 0;
 }
@@ -229,7 +238,7 @@ summary {
   grid-template-columns: 1fr 1fr;
   gap: 30px;
   padding-bottom: 25px;
-  color: #b9c7d1;
+  color: #41578c;
   line-height: 1.65;
 }
 .contract-body p {
@@ -241,13 +250,13 @@ summary {
 pre {
   overflow: auto;
   font:
-    13px/1.7 "Cascadia Code",
+    15.6px/1.7 "Cascadia Code",
     Consolas,
     monospace;
-  background: #0d141a;
+  background: #ffffff;
   padding: 20px;
   border: 1px solid var(--edge);
-  color: #b9cbd7;
+  color: #41578c;
 }
 .execution-heading {
   padding: 38px 40px 24px;
@@ -259,16 +268,16 @@ pre {
 h1 {
   font-size: 26px;
   font-weight: 500;
-  letter-spacing: -0.6px;
+  letter-spacing: 0;
   margin: 0;
 }
 h2 {
-  font-size: 16px;
+  font-size: 18.5px;
   font-weight: 550;
   margin: 0;
 }
 .execution-heading p {
-  font-size: 13px;
+  font-size: 15.6px;
   color: var(--muted);
   margin: 0;
 }
@@ -282,7 +291,7 @@ h2 {
   display: grid;
   grid-template-columns: 125px 1fr 95px;
   padding: 15px 12px;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   border-bottom: 1px solid var(--edge);
 }
@@ -299,13 +308,13 @@ h2 {
   border: 0;
   border-bottom: 1px solid var(--edge);
   background: none;
-  color: #dbe7ed;
+  color: #0c2461;
   text-align: left;
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .benchmark-row:hover,
 .benchmark-row.active {
-  background: #203139;
+  background: #eef3ff;
 }
 .benchmark-row.active {
   box-shadow: inset 3px 0 var(--accent);
@@ -325,7 +334,7 @@ h2 {
 }
 .ratio-bar strong {
   font-weight: 500;
-  font-size: 14px;
+  font-size: 16.8px;
   min-width: 45px;
 }
 .median {
@@ -333,7 +342,7 @@ h2 {
   text-align: right;
 }
 .note {
-  font-size: 13px;
+  font-size: 15.6px;
   color: var(--muted);
   line-height: 1.65;
 }
@@ -347,7 +356,7 @@ h2 {
   padding-top: 16px;
 }
 .section-heading > span {
-  font-size: 14px;
+  font-size: 16.8px;
   color: var(--accent);
 }
 .chart {
@@ -361,16 +370,14 @@ h2 {
 }
 .chart text {
   font:
-    12px Inter,
-    "Segoe UI",
-    sans-serif;
+    15px Albert, sans-serif;
   fill: var(--muted);
 }
 .plot-key {
   display: flex;
   justify-content: center;
   gap: 25px;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
 }
 .plot-key span:before {
@@ -396,7 +403,7 @@ h2 {
   padding-top: 20px;
 }
 #trial-stats span {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   display: block;
 }
@@ -407,7 +414,7 @@ h2 {
   margin-top: 7px;
 }
 #timing-scope p {
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -428,7 +435,7 @@ h2 {
   color: var(--accent);
 }
 #execution-checks span {
-  font-size: 13px;
+  font-size: 15.6px;
   color: var(--muted);
 }
 .failure-layout {
@@ -448,24 +455,24 @@ h2 {
   width: 100%;
   background: transparent;
   text-align: left;
-  color: #bed0db;
-  font-size: 14px;
+  color: #41578c;
+  font-size: 16.8px;
   padding: 13px 12px;
   border: 0;
   border-left: 2px solid transparent;
 }
 .diagnostic-button.active {
-  background: #26313a;
+  background: #eef3ff;
   border-color: var(--red);
-  color: #fff;
+  color: #0c2461;
 }
 .diagnostic-button:hover {
-  background: #202d35;
+  background: #eef3ff;
 }
 .diagnostic {
   max-height: 380px;
   white-space: pre-wrap;
-  color: #ecc1b9;
+  color: #c23a0b;
 }
 .fault-review {
   display: grid;
@@ -476,9 +483,9 @@ h2 {
   padding-top: 28px;
 }
 .eyebrow {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--amber);
 }
 .fault-review p {
@@ -490,7 +497,7 @@ h2 {
   align-items: center;
   border-bottom: 1px solid var(--edge);
   padding: 11px 0;
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .reduction-step b {
   font-weight: 500;
@@ -504,7 +511,7 @@ footer {
   border-top: 1px solid var(--edge);
   display: flex;
   gap: 25px;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
 }
 footer a {
@@ -516,8 +523,8 @@ footer a {
   bottom: 15px;
   left: 15px;
   right: 15px;
-  background: #8e332e;
-  color: #fff;
+  background: #a9c0f0;
+  color: #0c2461;
   padding: 20px;
   z-index: 100;
 }
@@ -579,7 +586,7 @@ footer a {
     padding: 18px;
   }
   .brand span {
-    font-size: 13px;
+    font-size: 15.6px;
   }
   nav {
     margin-top: 15px;
@@ -614,7 +621,7 @@ footer a {
   .code {
     height: 330px;
     min-height: 330px;
-    font-size: 14px;
+    font-size: 16.8px;
   }
   .code-line::before {
     width: 42px;
@@ -697,10 +704,49 @@ footer a {
     display: none;
   }
   pre {
-    font-size: 12px;
+    font-size: 15px;
     padding: 13px;
   }
   .contract-body pre {
     max-width: calc(100vw - 36px);
   }
+}
+
+/* The same blue tiles as the wall page. */
+:root { font-family: Albert, sans-serif; font-weight: 500; }
+html, body { background: #fff; color: #0c2461; font-family: Albert, sans-serif; }
+body::before { content: ""; display: block; height: 42px; background-size: 42px 42px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Crect width='84' height='84' fill='%23fff'/%3E%3Cg fill='%231746b0'%3E%3Cpath d='M0 0h26A26 26 0 0 1 0 26zM84 0v26A26 26 0 0 1 58 0zM0 84V58a26 26 0 0 1 26 26zM84 84H58a26 26 0 0 1 26-26z'/%3E%3Cpath d='M42 10q9 20 32 32q-23 12-32 32q-9-20-32-32q23-12 32-32z'/%3E%3C/g%3E%3Ccircle cx='42' cy='42' r='11' fill='%23ffc929'/%3E%3C/svg%3E"); }
+h1, h2, .brand { font-family: Rozha, serif; font-weight: 400; letter-spacing: 0; color: #1746b0; }
+h1 { font-size: 34px; }
+h2 { font-size: 27px; }
+header { border: 0; flex-wrap: wrap; gap: 14px 30px; height: auto; padding-top: 18px; padding-bottom: 12px; }
+.brand { font-size: 36px; }
+.brand span, .toolchain { display: none; }
+nav { gap: 8px; flex-wrap: wrap; }
+nav button, nav a, .toolbar button, .contract-strip button { background: #fff; border: 3px solid #1746b0; color: #0c2461; font-weight: 750; padding: 8px 16px; text-decoration: none; height: auto; }
+nav button.active { background: #1746b0; color: #fff; }
+nav a { background: #ffc929; border-color: #ffc929; }
+.toolbar { background: #dbe7ff; border: 0; color: #0c2461; }
+label { font-weight: 700; color: #0c2461; }
+select { background: #fff; color: #0c2461; border: 3px solid #1746b0; padding: 7px 10px; font-weight: 700; }
+.editor { border-color: #a9c0f0; }
+.code { background: #f6f9ff; color: #0c2461; font-family: ui-monospace, Consolas, monospace; font-size: 15px; }
+pre { background: #f6f9ff; color: #0c2461; font-family: ui-monospace, Consolas, monospace; }
+.token-op { color: #1746b0; font-weight: 700; }
+.token-type { color: #b83a00; }
+.comment { color: #5a6b96; }
+.contract-strip { background: #dbe7ff; border: 0; color: #0c2461; font-weight: 600; }
+.benchmark-row { background: #fff; color: #0c2461; border: 0; border-bottom: 2px solid #dbe7ff; font-weight: 650; }
+.benchmark-row.active { background: #dbe7ff; }
+.ratio-bar i { background: #1746b0; }
+.ratio-bar i.slower { background: #e85c1a; }
+.diagnostic-button { background: #fff; color: #0c2461; border: 0; border-bottom: 2px solid #dbe7ff; }
+.diagnostic-button.active { background: #1746b0; color: #fff; }
+.eyebrow { font-size: 16px; }
+footer { color: #0c2461; border: 0; background: #dbe7ff; }
+svg text { fill: #0c2461; font: 600 14px Albert, sans-serif; }
+header { height: auto !important; min-height: 0; }
+nav { height: auto !important; position: static; }
+@media (max-width: 760px) {
+  header, nav { display: flex; flex-wrap: wrap; }
 }

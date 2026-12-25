@@ -3,7 +3,6 @@
 import argparse
 import json
 from pathlib import Path
-import subprocess
 import sys
 import threading
 
@@ -22,11 +21,8 @@ def main():
     thread.start()
     checks = []
     errors = []
-    screenshots = ROOT / "docs/screenshots"
-    recordings = ROOT / "docs/recordings"
-    cache = ROOT / ".cache/video"
-    for folder in [screenshots, recordings, cache]:
-        folder.mkdir(parents=True, exist_ok=True)
+    screenshots = ROOT / "runtime/screenshots"
+    screenshots.mkdir(parents=True, exist_ok=True)
 
     def check(name, condition):
         if not condition:
@@ -43,10 +39,6 @@ def main():
         with sync_playwright() as p:
             browser = p.chromium.launch()
             options = {"viewport": {"width": 1500, "height": 1080}, "reduced_motion": "reduce"}
-            if args.capture:
-                options.update(
-                    record_video_dir=str(cache), record_video_size={"width": 1500, "height": 1080}
-                )
             context = browser.new_context(**options)
             page = context.new_page()
             page.on("pageerror", lambda error: errors.append(str(error)))
@@ -108,7 +100,7 @@ def main():
                 "artifact fingerprint exposed",
                 "SHA-256" in page.locator("#artifact-hash").inner_text(),
             )
-            page.get_by_role("button", name="Execution", exact=True).click()
+            page.get_by_role("button", name="How fast", exact=True).click()
             check(
                 "all eight fixed benchmark shapes retained",
                 page.locator(".benchmark-row").count() == 8,
@@ -134,7 +126,7 @@ def main():
                 "native boundary included in scope",
                 "including validation" in page.locator("#timing-scope").inner_text(),
             )
-            page.get_by_role("button", name="Failures", exact=True).click()
+            page.get_by_role("button", name="What it refuses", exact=True).click()
             check(
                 "all compiler diagnostics retained",
                 page.locator(".diagnostic-button").count() == 14,
@@ -148,8 +140,7 @@ def main():
             page.locator(".fault-review").scroll_into_view_if_needed()
             check(
                 "fault is explicitly controlled",
-                "controlled fault injection"
-                in page.locator(".fault-review").inner_text().casefold(),
+                "we broke it on purpose" in page.locator(".fault-review").inner_text().casefold(),
             )
             check(
                 "reduction includes zero-K witness",
@@ -165,31 +156,13 @@ def main():
                 "desktop has no page overflow",
                 page.evaluate("document.documentElement.scrollWidth <= innerWidth"),
             )
-            video = page.video
+            page.goto(f"http://127.0.0.1:{http.server_port}/wall/")
+            expect(page.locator("body")).to_have_attribute("data-ready", "yes")
+            page.get_by_role("button", name="Work in tiles").click()
+            page.get_by_role("button", name="Skip to the end").click()
+            check("the tile wall counts its trips", page.locator("#trips").inner_text() == "576")
+            shot(page, "wall.png")
             context.close()
-            if args.capture and video:
-                subprocess.run(
-                    [
-                        "ffmpeg",
-                        "-y",
-                        "-i",
-                        video.path(),
-                        "-c:v",
-                        "libx264",
-                        "-preset",
-                        "medium",
-                        "-crf",
-                        "23",
-                        "-pix_fmt",
-                        "yuv420p",
-                        "-movflags",
-                        "+faststart",
-                        str(recordings / "compiler-review-walkthrough.mp4"),
-                    ],
-                    check=True,
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                )
             mobile = browser.new_page(
                 viewport={"width": 390, "height": 844},
                 reduced_motion="reduce",
@@ -204,7 +177,7 @@ def main():
                 mobile.evaluate("document.documentElement.scrollWidth <= innerWidth"),
             )
             shot(mobile, "mobile-lowering.png")
-            mobile.get_by_role("button", name="Execution", exact=True).click()
+            mobile.get_by_role("button", name="How fast", exact=True).click()
             check(
                 "mobile timing view no overflow",
                 mobile.evaluate("document.documentElement.scrollWidth <= innerWidth"),
@@ -223,7 +196,7 @@ def main():
             mobile.close()
             browser.close()
         check("no browser JavaScript errors", not errors)
-        (ROOT / "reports/browser-checks.json").write_text(
+        (ROOT / "runtime/browser-checks.json").write_text(
             json.dumps(
                 {
                     "passed": True,

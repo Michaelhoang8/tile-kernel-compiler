@@ -1,4 +1,4 @@
-name: Compiler and evidence checks
+name: Checks
 on:
   push:
   pull_request:
@@ -27,6 +27,8 @@ jobs:
         run: |
           python scripts/audit_report.py
           python -m unittest discover -s tests -v
+      - name: Count the trips again
+        run: node --test wall/walk.test.js
       - name: Build real pinned LLVM and MLIR toolchain
         run: python run.py dependencies
       - name: Execute compiler and native differential suite offline
@@ -41,5 +43,5 @@ jobs:
           path: |
             runtime/*/results.json
             reports/independent-audit.json
-            reports/browser-checks.json
+            runtime/browser-checks.json
           if-no-files-found: warn

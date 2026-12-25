@@ -13,7 +13,6 @@ The accepted native run is **20261129T061621Z**, executed on 29 November 2026 wi
 | Controlled mask-fault reduction | 9 actual subprocess observations; coordinate witness 1×1×0 |
 | Independent stdlib report reconciliation | 22 retained files and 32 benchmark rows checked |
 | Evidence corruption and actual HTTP tests | 10 passes |
-| Desktop/mobile browser interaction | 27 passes; no JavaScript errors |
 
 Formatting uses Ruff 0.12.12 and clang-format 19.1.7. The latter is independently version-asserted in CI, separate from the pinned native compiler version. The Docker dependency image, CMake build, direct documented `tile-opt` command, native suite, evidence audit, HTTP tests and browser captures have actually run locally.
 
@@ -39,6 +38,6 @@ In this retained run, eight-lane outcomes are four faster, two slower and two wi
 
 Ten stdlib tests include changed inventory bytes, changed IR, missing artifacts, extra/traversal paths, a manipulated ratio with a recomputed inventory, actual HTTP headers, path whitelisting and rejection of an attempted compile POST. These demonstrate fail-closed integrity and server behavior under the documented trusted-workspace model, not cryptographic author authentication.
 
-The browser script verifies real code text, configuration switching, diagnostics, numerical-contract controls, raw timing plots, mobile overflow and absence of browser errors. The capture run records seven PNGs and an actual H.264 walkthrough. The browser record binds to the exact result bytes served. `reports/final-validation.json` records command outcomes and final media hashes when the local delivery check is run.
+The browser script checks the code shown, switching tile sizes, the refusals, the timing dots, phone width and the tile wall.
 
 CI on Ubuntu 24.04 installs pinned review dependencies, independently audits committed evidence, builds the real toolchain image, runs the native suite with networking disabled, and exercises the browser. It does not benchmark for a speedup threshold or replace committed local timing evidence with variable runner timings.

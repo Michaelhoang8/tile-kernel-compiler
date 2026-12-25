@@ -1,0 +1,64 @@
+{
+ "machine": "Intel Xeon Processor @ 2.30GHz",
+ "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+ "flags": [
+  "-O2"
+ ],
+ "unit": "milliseconds, the middle of 7 laps",
+ "rows": [
+  {
+   "size": 64,
+   "finish": 0.095648,
+   "swap": 0.136213,
+   "tiles": 0.111402
+  },
+  {
+   "size": 128,
+   "finish": 1.16715,
+   "swap": 0.848307,
+   "tiles": 0.933152
+  },
+  {
+   "size": 256,
+   "finish": 14.6215,
+   "swap": 6.92079,
+   "tiles": 8.24588
+  },
+  {
+   "size": 384,
+   "finish": 49.0312,
+   "swap": 22.2072,
+   "tiles": 26.6888
+  },
+  {
+   "size": 512,
+   "finish": 116.801,
+   "swap": 64.3956,
+   "tiles": 73.2489
+  },
+  {
+   "size": 640,
+   "finish": 256.4,
+   "swap": 121.309,
+   "tiles": 136.588
+  },
+  {
+   "size": 768,
+   "finish": 491.95,
+   "swap": 238.164,
+   "tiles": 331.813
+  },
+  {
+   "size": 1000,
+   "finish": 716.918,
+   "swap": 497.012,
+   "tiles": 579.951
+  },
+  {
+   "size": 1024,
+   "finish": 9193.71,
+   "swap": 710.543,
+   "tiles": 629.593
+  }
+ ]
+}

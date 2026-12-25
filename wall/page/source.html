@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same sums, different order</title>
+<style>
+@font-face{font-family:Show;src:url(data:font/woff2;base64,@@SHOW@@) format("woff2")}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:100 900}
+:root{--blue:#1746b0;--navy:#0c2461;--sky:#dbe7ff;--sun:#ffc929;--white:#fff;--warm:#e85c1a}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--navy);font:500 1.12rem/1.42 Text,sans-serif}
+h1,h2{font-family:Show,serif;font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(2.8rem,8vw,7rem);color:var(--blue)}
+h2{font-size:clamp(1.55rem,2.6vw,2.3rem);color:var(--blue)}
+p{margin:0;max-width:64ch}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--warm);outline-offset:3px}
+.in{max-width:1400px;margin:auto;padding:0 clamp(14px,3.6vw,48px)}
+.band{height:84px;background-size:84px 84px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Crect width='84' height='84' fill='%23fff'/%3E%3Cg fill='%231746b0'%3E%3Cpath d='M0 0h26A26 26 0 0 1 0 26zM84 0v26A26 26 0 0 1 58 0zM0 84V58a26 26 0 0 1 26 26zM84 84H58a26 26 0 0 1 26-26z'/%3E%3Cpath d='M42 10q9 20 32 32q-23 12-32 32q-9-20-32-32q23-12 32-32z'/%3E%3C/g%3E%3Ccircle cx='42' cy='42' r='11' fill='%23ffc929'/%3E%3Cpath d='M0 0h84v84H0z' fill='none' stroke='%239db8ee' stroke-width='2'/%3E%3C/svg%3E")}
+header{padding-top:28px!important;padding-bottom:26px!important;display:grid;gap:12px}
+header p{font-size:1.32rem}
+.job{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:clamp(22px,3vw,46px);align-items:start}
+#wall{display:block;width:100%;aspect-ratio:1}
+.side{display:grid;gap:18px}
+.ways{display:grid;gap:10px}
+.ways button{text-align:left;border:3px solid var(--blue);border-radius:0;background:#fff;padding:12px 16px;display:grid;gap:3px;line-height:1.3}
+.ways b{font:400 1.32rem/1.1 Show,serif;color:var(--blue)}
+.ways button[aria-pressed=true]{background:var(--blue);color:#fff}
+.ways button[aria-pressed=true] b{color:#fff}
+.set{display:grid;gap:3px}
+.set b{font-weight:750}
+.pick{display:flex;gap:7px;flex-wrap:wrap}
+.pick button{border:3px solid var(--blue);background:#fff;font-weight:750;min-width:52px;padding:6px 12px}
+.pick button[aria-pressed=true]{background:var(--blue);color:#fff}
+.go{display:flex;gap:10px;flex-wrap:wrap}
+.go button{border:0;background:var(--sun);font-weight:800;padding:14px 22px}
+.go .plain{background:var(--sky)}
+.count{background:var(--navy);color:#fff;padding:16px 20px;display:grid;grid-template-columns:auto 1fr;gap:2px 18px;align-items:center}
+.count strong{font:400 3.3rem/1 Show,serif;color:var(--sun);font-variant-numeric:tabular-nums}
+.race{display:grid;gap:9px;margin-top:4px}
+.race div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center;font-weight:650}
+.race span{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.race i{height:24px;background:var(--blue);min-width:3px}
+.race .on i{background:var(--sun)}
+.real{background:var(--sky);margin-top:48px;padding:36px 0 40px}
+.real .in{display:grid;gap:14px}
+#times{display:block;width:100%;height:360px}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;font-weight:700}
+.key i{display:inline-block;width:20px;height:20px;margin-right:8px;vertical-align:-4px}
+.shock{font:400 clamp(1.4rem,2.5vw,2.2rem)/1.2 Show,serif;color:var(--blue);max-width:34ch}
+.after{padding-top:40px;padding-bottom:54px;display:grid;grid-template-columns:1fr 1fr;gap:26px 54px;align-items:start}
+.after>div{display:grid;gap:12px}
+summary{cursor:pointer;font-weight:800}
+.after ul{padding-left:21px;margin:9px 0 0;display:grid;gap:7px}
+a{color:var(--blue)}
+[hidden]{display:none!important}
+@media(max-width:980px){.job,.after{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.race div{grid-template-columns:minmax(0,1fr);gap:2px}#times{height:300px}}
+</style>
+<div class="band" aria-hidden="true"></div>
+<header class="in"><h1>Same sums, different order</h1><p>To fill the bottom right wall, every tile needs a whole row from the left and a whole column from above. The answer never changes. How long it takes depends on the order you do it in.</p></header>
+<main>
+<div class="in job"><canvas id="wall" role="img"></canvas>
+<div class="side"><div class="count" aria-live="off"><strong id="trips">0</strong><span id="tell"></span></div>
+<div class="ways" id="ways"></div>
+<div class="set" id="tileset"><b>How big is a tile?</b><div class="pick" id="tile"></div></div>
+<div class="set"><b>How many boxes fit on the workbench?</b><div class="pick" id="room"></div></div>
+<div class="go"><button id="go">Start</button><button class="plain" id="end">Skip to the end</button></div>
+<h2>Trips to the storeroom</h2><div class="race" id="race"></div></div></div>
+<section class="real"><div class="in"><h2>On a real computer</h2><p>Memory is the storeroom. The chip has a small workbench of its own, and going back to memory is slow. These are real times for the same three orders, on bigger walls.</p><canvas id="times" role="img"></canvas><div class="key" id="key"></div><p class="shock" id="shock"></p><p id="why"></p></div></section>
+<section class="after in"><div><h2>Why tiles?</h2><p>If a small square of each wall fits on the workbench, you can do every sum that needs those squares before putting anything back. Too small and you keep swapping boxes. Too big and they don’t fit.</p><p>This is what a compiler can do for you. You write the sums the simple way, and it cuts them into tiles to suit the chip.</p></div>
+<div><details open><summary>Good to know</summary><ul>
+<li>This is matrix multiplication. It’s a lot of the work in 3D games, weather forecasts and AI.</li>
+<li>The walls above are 16 by 16, so there are 4,096 sums. Numbers come in boxes of four that sit side by side, which is why going along a row is cheap and going down a column isn’t.</li>
+<li>When the workbench is full, the box you used longest ago goes back.</li>
+<li>In the real times, plain rows often beat tiles. Chips are good at guessing what comes next along a row, and this workbench doesn’t guess.</li>
+<li id="who"></li></ul></details></div></section>
+</main>
+<div class="band" aria-hidden="true"></div>
+<script>
+const REAL=@@DATA@@;
+@@CODE@@
+</script>
+</html>

@@ -8,6 +8,11 @@ import re
 from urllib.parse import urlsplit
 from .compiler import ROOT
 
+WALL = "/wall/"
+SAME_ORIGIN = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+# The wall page is one closed file: its own script and fonts, and no way to talk to anything.
+ONE_FILE = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; frame-ancestors 'none'"
+
 
 def verified_report(root=ROOT):
     pointer = json.loads((root / "reports/current.json").read_bytes())
@@ -44,6 +49,10 @@ def server(port):
     for name in ["index.html", "style.css", "app.js"]:
         files["/" if name == "index.html" else "/" + name] = (ROOT / "ui" / name).read_bytes()
 
+    files[WALL] = (ROOT / "wall/index.html").read_bytes()
+    for name in ["Rozha.woff2", "Albert.woff2"]:
+        files["/wall/page/" + name] = (ROOT / "wall/page" / name).read_bytes()
+
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             path = urlsplit(self.path).path
@@ -59,17 +68,21 @@ def server(port):
                 else "text/css"
                 if path.endswith(".css")
                 else "text/html"
-                if path == "/"
+                if path in ("/", WALL)
+                else "font/woff2"
+                if path.endswith(".woff2")
                 else "text/plain"
             )
             self.send_response(200)
-            self.send_header("Content-Type", kind + "; charset=utf-8")
+            self.send_header(
+                "Content-Type", kind + ("" if kind.startswith("font") else "; charset=utf-8")
+            )
             self.send_header("Content-Length", str(len(data)))
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Cache-Control", "no-store")
             self.send_header(
                 "Content-Security-Policy",
-                "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'",
+                ONE_FILE if path == WALL else SAME_ORIGIN,
             )
             self.end_headers()
             self.wfile.write(data)
